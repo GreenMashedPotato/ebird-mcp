@@ -35,7 +35,8 @@
     "smoke:live": "node scripts/live-smoke.mjs",
     "privacy:check": "node scripts/privacy-check.mjs",
     "check": "npm run typecheck && npm run test && npm run privacy:check",
-    "prepublishOnly": "npm run build && npm test && npm run privacy:check"
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run check"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",

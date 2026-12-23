@@ -98,6 +98,38 @@ client's secret-management facility. The value shown above is a placeholder, not
 credential. If you install this package globally with `npm link` or a local install,
 the `ebird-mcp` binary is another entry point to the same built server.
 
+### Claude Code
+
+Claude Code can launch this server directly from GitHub with `npx`. The package is
+not published to the npm registry yet, so use the GitHub package spec shown here:
+
+```json
+{
+  "mcpServers": {
+    "ebird": {
+      "command": "npx",
+      "args": ["-y", "github:GreenMashedPotato/ebird-mcp"],
+      "env": {
+        "EBIRD_API_KEY": "${EBIRD_API_KEY}"
+      }
+    }
+  }
+}
+```
+
+Add that entry to Claude Code's user/local MCP configuration or to a project
+`.mcp.json`, then start Claude Code with `EBIRD_API_KEY` set in its environment.
+Claude Code expands `${EBIRD_API_KEY}` from the environment, so the real key does
+not need to be stored in the configuration file. Confirm the connection with
+`claude mcp list` or `/mcp`; you should see the 25 `mcp__ebird__…` tools. On the
+first run, `npx` downloads the repository and builds the server, so Git,
+Node.js 20.19 or newer, and network access are required.
+
+Pass the key only through the `env` block or a variable reference as above.
+This server does not implement the `--api-key` command-line option used by some
+other eBird MCP packages; command-line arguments can be visible in process lists.
+`ebird-mcp-server` is a different package from this one's `ebird-mcp` name.
+
 ## Tools
 
 All tool inputs are validated with Zod and mapped to the documented eBird API paths
