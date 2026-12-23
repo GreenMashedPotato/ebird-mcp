@@ -1,7 +1,7 @@
-# Dependencies and build output
+# Dependencies and local test/build caches
 node_modules/
-dist/
 coverage/
+*.tsbuildinfo
 
 # Local secrets and local configuration. Only the placeholder example is tracked.
 .env

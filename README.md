@@ -101,14 +101,14 @@ the `ebird-mcp` binary is another entry point to the same built server.
 ### Claude Code
 
 Claude Code can launch this server directly from GitHub with `npx`. The package is
-not published to the npm registry yet, so use the GitHub package spec shown here:
+not published to the npm registry yet, so use the GitHub archive URL shown here:
 
 ```json
 {
   "mcpServers": {
     "ebird": {
       "command": "npx",
-      "args": ["-y", "github:GreenMashedPotato/ebird-mcp"],
+      "args": ["-y", "https://github.com/GreenMashedPotato/ebird-mcp/archive/refs/heads/main.tar.gz"],
       "env": {
         "EBIRD_API_KEY": "${EBIRD_API_KEY}"
       }
@@ -122,8 +122,10 @@ Add that entry to Claude Code's user/local MCP configuration or to a project
 Claude Code expands `${EBIRD_API_KEY}` from the environment, so the real key does
 not need to be stored in the configuration file. Confirm the connection with
 `claude mcp list` or `/mcp`; you should see the 25 `mcp__ebird__…` tools. On the
-first run, `npx` downloads the repository and builds the server, so Git,
-Node.js 20.19 or newer, and network access are required.
+first run, `npx` downloads the GitHub archive and the runtime dependencies, so
+Node.js 20.19 or newer, npm, and network access are required. The compiled
+`dist/` runtime is committed so it can start without a build step; after changing
+server source, run `npm run build` and commit the refreshed output.
 
 Pass the key only through the `env` block or a variable reference as above.
 This server does not implement the `--api-key` command-line option used by some
@@ -235,7 +237,9 @@ How it behaves:
   except for loopback test servers and cannot contain credentials, a query, or a
   fragment.
 - `.env` is ignored by `.gitignore`. Only the harmless `.env.example` is tracked.
-  `dist/`, `node_modules/`, logs, and editor/OS clutter are ignored too.
+  `node_modules/`, coverage, logs, and editor/OS clutter are ignored too. The
+  compiled `dist/` runtime is intentionally tracked for the Claude Code `npx`
+  archive setup; it contains no keys or local configuration.
 - Tests use synthetic keys, synthetic coordinates, and local mock HTTP servers only.
 - New commits made in this checkout use the repo-local identity:
 

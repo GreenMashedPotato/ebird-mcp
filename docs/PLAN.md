@@ -126,8 +126,10 @@ of live data access. This can be revisited after checking the terms.
 - Only `.env.example` is tracked; it contains an obvious non-working
   placeholder. A local `.env` (if created) contains a dummy value only and is
   ignored by `.env`, `.env.*`, and the negation of `.env.example`.
-- `.gitignore` also excludes build output, dependencies, coverage, logs, and OS
-  files. `.git/info/exclude` is not used as the only protection.
+- `.gitignore` also excludes dependencies, coverage, logs, and OS files. The
+  compiled `dist/` runtime is intentionally tracked so `npx` can launch directly
+  from the GitHub archive without a consumer-side build step. `.git/info/exclude`
+  is not used as the only protection.
 - Keys are read only from `EBIRD_API_KEY`. There is no `--api-key` option and
   no tool parameter for a key. Request headers and the key are never logged.
 - Repository-local Git config sets the author/committer name to the public
