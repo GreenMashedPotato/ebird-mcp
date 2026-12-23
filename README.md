@@ -10,17 +10,40 @@ cannot flood eBird with requests.
 - **Process-wide rate limiting.** Token bucket, concurrency cap, bounded queue, shared cooldown, and retry handling for 429/5xx.
 - **Secrets stay out of prompts, URLs, and logs.** The key is read from `EBIRD_API_KEY` and sent only in the `x-ebirdapitoken` header.
 - **Privacy guard included.** `npm run privacy:check` scans pending content and new commits for stray emails, secrets, local user paths, and unsafe Git identity.
+- **MIT licensed.** See [License](#license) and [LICENSE](LICENSE).
 
 See [docs/PLAN.md](docs/PLAN.md) for the API audit, design rationale, scope boundaries, and release gates.
 
 ## Requirements
 
 - Node.js **20.19 or newer** (developed and tested on Node 26).
-- An eBird API key for the data endpoints. Request one at [ebird.org/api/keygen](https://ebird.org/api/keygen).
+- An eBird API key for the data endpoints. Learn [how to get one](#how-to-get-an-ebird-api-key).
 - An MCP client that can launch a local stdio server.
 
 No real key is needed to build, run the test suite, or call the public taxonomy
 reference endpoint. Keep the checked-in placeholder as a placeholder.
+
+## How to get an eBird API key
+
+Request your own key through eBird's official key request page:
+**[https://ebird.org/api/keygen](https://ebird.org/api/keygen)**.
+
+1. Open the [eBird API key request page](https://ebird.org/api/keygen). The page
+   requires an eBird sign-in; create a free eBird account first if you do not have one.
+2. Complete the API key request form shown after signing in and follow eBird's
+   instructions. The key is tied to your eBird account.
+3. Put the key in your local, ignored `.env` file in place of
+   `your_ebird_api_key_here`, or pass it through the `EBIRD_API_KEY` environment
+   variable in your MCP client's `env` configuration. The local setup and client
+   examples below use an intentional dummy placeholder only.
+4. Review the [eBird API Terms of Use](https://www.birds.cornell.edu/home/ebird-api-terms-of-use/)
+   before making requests. Keep the key private: never commit it, put it in a tool
+   argument, or paste it into an issue, log, or chat.
+
+Without a key, public reference calls such as a subset of `ebird_taxonomy` can still
+work. Observation and other protected endpoints require a valid key and will return
+an authentication error until one is configured. This project does not supply,
+share, or generate eBird API keys.
 
 ## Local setup
 
@@ -240,3 +263,16 @@ Not included in this baseline: response caching, persistent storage, OAuth, writ
 operations (none exist in eBird API 2.0), a hosted HTTP transport, per-user quotas,
 the ambiguous multi-location `r` filter, and automatic retry of client-side
 validation/auth errors.
+
+## License
+
+This project is released under the [MIT License](LICENSE).
+
+Copyright (c) 2026 GreenMashedPotato
+
+The MIT License permits use, copying, modification, merging, publication,
+distribution, sublicensing, and sale of copies of the software, provided the
+copyright notice and permission notice are included in all copies or substantial
+portions. The software is provided “as is”, without warranty of any kind. The full,
+binding terms are in [LICENSE](LICENSE); the eBird API and its data remain subject
+to eBird's own terms.
