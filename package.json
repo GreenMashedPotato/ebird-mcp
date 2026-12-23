@@ -1,0 +1,49 @@
+{
+  "name": "ebird-mcp",
+  "version": "0.1.0",
+  "description": "Read-only Model Context Protocol server for the eBird API 2.0 with conservative client-side rate limiting.",
+  "license": "MIT",
+  "author": "GreenMashedPotato",
+  "type": "module",
+  "bin": {
+    "ebird-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "docs",
+    "README.md",
+    "SECURITY.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GreenMashedPotato/ebird-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/GreenMashedPotato/ebird-mcp/issues"
+  },
+  "homepage": "https://github.com/GreenMashedPotato/ebird-mcp#readme",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "test": "node --import tsx --test test",
+    "smoke:live": "node scripts/live-smoke.mjs",
+    "privacy:check": "node scripts/privacy-check.mjs",
+    "check": "npm run typecheck && npm run test && npm run privacy:check",
+    "prepublishOnly": "npm run build && npm test && npm run privacy:check"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  }
+}
